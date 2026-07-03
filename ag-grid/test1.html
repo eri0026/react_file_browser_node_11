@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AG Grid Pure JavaScript Example</title>
+    <!-- 1. Load the AG Grid Community library -->
+    <script src="ag-grid-community.min.js"></script>
+</head>
+<body>
+    <h1>My First AG Grid</h1>
+    
+    <!-- 2. The container for the grid. A theme class and height are required. -->
+    <div id="myGrid" class="ag-theme-quartz" style="height: 500px; width: 600px;"></div>
+
+    <script>
+        // 3. Define the columns to display
+        const columnDefs = [
+            { field: "make", headerName: "Manufacturer" },
+            { field: "model", headerName: "Model" },
+            { field: "price", headerName: "Price ($)" },
+            { field: "electric", headerName: "Electric" }
+        ];
+
+        // 4. Provide the row data
+        const rowData = [
+            { make: "Tesla", model: "Model Y", price: 64950, electric: true },
+            { make: "Ford", model: "F-Series", price: 33850, electric: false },
+            { make: "Toyota", model: "Corolla", price: 29600, electric: false }
+        ];
+
+        // 5. Combine into grid options
+        const gridOptions = {
+            columnDefs: columnDefs,
+            rowData: rowData,
+            // Optional: add default behavior like sorting or filtering
+            defaultColDef: {
+                sortable: true,
+                filter: true
+            }
+        };
+
+        // 6. Select the element and create the grid
+        const gridDiv = document.querySelector('#myGrid');
+        agGrid.createGrid(gridDiv, gridOptions);
+    </script>
+</body>
+</html>
